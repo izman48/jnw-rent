@@ -1,0 +1,77 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Vehicle {
+  id          String   @id @default(cuid())
+  name        String
+  brand       String
+  model       String
+  year        Int
+  category    String   // SUV, Sedan, Van, etc.
+  pricePerDay Decimal  @db.Decimal(10, 2)
+  seats       Int
+  transmission String  // Manual, Automatic
+  fuelType    String   // Petrol, Diesel, Hybrid, Electric
+  imagePath   String   // Path to image in local storage
+  featured    Boolean  @default(false)
+  available   Boolean  @default(true)
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bookings    Booking[]
+
+  @@index([featured])
+  @@index([available])
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  vehicleId   String
+  vehicle     Vehicle  @relation(fields: [vehicleId], references: [id])
+
+  // Customer Information
+  firstName   String
+  lastName    String
+  email       String
+  phone       String
+
+  // Booking Details
+  pickupDate  DateTime
+  returnDate  DateTime
+  pickupLocation String
+  returnLocation String
+
+  // Status
+  status      String   @default("pending") // pending, confirmed, cancelled, completed
+  totalPrice  Decimal  @db.Decimal(10, 2)
+
+  // Additional Info
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([vehicleId])
+  @@index([email])
+  @@index([status])
+}
+
+model CarouselImage {
+  id        String   @id @default(cuid())
+  title     String
+  imagePath String   // Path to image in local storage
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, order])
+}

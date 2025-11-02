@@ -1,0 +1,9 @@
+<svg width="800" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#7c3aed"/>
+  <text x="50%" y="45%" font-size="48" fill="white" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif" font-weight="bold">
+    Sedan
+  </text>
+  <text x="50%" y="55%" font-size="32" fill="white" text-anchor="middle" dominant-baseline="middle" font-family="Arial, sans-serif">
+    Toyota Axio
+  </text>
+</svg>
